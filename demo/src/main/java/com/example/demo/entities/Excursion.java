@@ -1,0 +1,47 @@
+package com.assessment.demo.entities;
+
+import jakarta.persistence.*;
+import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
+
+import java.util.Date;
+
+
+@Data
+@Getter
+@Setter
+@Entity
+@Table(name = "excursions")
+public class Excursion {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "excursion_id")
+    private Long id;
+
+    @Column(name = "excursion_title")
+    private String excursion_title;
+
+    @Column(name = "excursion_price")
+    private double excursion_price;
+
+    @Column(name = "image_url")
+    private String image_URL;
+
+    @Column(name = "create_date")
+    @CreationTimestamp
+    private Date create_date;
+
+    @Column(name = "last_update")
+    @UpdateTimestamp
+    private Date last_update;
+
+    @ManyToOne
+    @JoinColumn(name = "vacation_id")
+    private Vacation vacation;
+
+    public Excursion() {
+    }
