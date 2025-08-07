@@ -8,6 +8,7 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.util.Date;
+import java.util.Objects;
 
 @Data
 @Getter
@@ -21,7 +22,6 @@ public class Division {
     @Column(name = "division_id")
     private Long id;
 
-
     @Column(name = "division")
     private String division_name;
 
@@ -33,8 +33,9 @@ public class Division {
     @UpdateTimestamp
     private Date last_update;
 
-    @ManyToOne
-    @JoinColumn(name = "country_id")
+    //updated, don't change or else the divisions won't populate
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "country_id", nullable = false, insertable = false, updatable = false)
     private Country country;
 
     public Division() {

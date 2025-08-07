@@ -30,6 +30,9 @@ public class Country {
     @UpdateTimestamp
     private Date last_update;
 
+    @OneToMany(mappedBy = "country")
+    private Set<Division> divisions;
+
     public Country() {
 
     }

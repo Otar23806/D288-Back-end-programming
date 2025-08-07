@@ -43,5 +43,9 @@ public class Excursion {
     @JoinColumn(name = "vacation_id")
     private Vacation vacation;
 
+    @ManyToMany(mappedBy = "excursions")
+    private Set<CartItem> cartItems;
+
+
     public Excursion() {
     }

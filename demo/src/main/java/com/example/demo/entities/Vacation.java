@@ -41,5 +41,8 @@ public class Vacation {
     @UpdateTimestamp
     private Date last_update;
 
+    @OneToMany(mappedBy = "vacation")
+    private Set<Excursion> excursions;
+
     public Vacation() {
     }
