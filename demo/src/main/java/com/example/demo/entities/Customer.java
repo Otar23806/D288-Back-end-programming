@@ -24,11 +24,11 @@ public class Customer {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "customer_id")
+    @Column(name = "customer_id", nullable = false)
     private Long id;
 
     @NotBlank(message = "First name is mandatory")
-    @Column(name = "customer_first_name")
+    @Column(name = "customer_first_name", nullable = false)
     private String firstName;
 
     @NotBlank(message = "Last Name is mandatory")
@@ -47,11 +47,11 @@ public class Customer {
     @Column(name = "phone")
     private String phone;
 
-    @Column(name = "create_date")
+    @Column(name = "create_date", nullable = false)
     @CreationTimestamp
     private Date create_date;
 
-    @Column(name = "last_update")
+    @Column(name = "last_update", nullable = false)
     @UpdateTimestamp
     private Date last_update;
 

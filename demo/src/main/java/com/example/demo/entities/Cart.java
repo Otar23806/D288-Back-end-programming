@@ -9,6 +9,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.Set;
 
 @Data
@@ -49,13 +50,19 @@ public class Cart {
     private Customer customer;
 
     @OneToMany(mappedBy = "cart", cascade = CascadeType.ALL)
-    private Set<CartItem> cartItem;
+    private Set<CartItem> cartItems = new HashSet<>();
 
     public Cart() {
     }
 
-    public void add(CartItem cartItem) {
-        this.cartItem.add(cartItem);
+    public void add(CartItem item) {
+        if (item != null) {
+            if (cartItems == null) {
+                cartItems = new HashSet<>();
+            }
+            cartItems.add(item);
+            item.setCart(this);
+        }
     }
 
 }
