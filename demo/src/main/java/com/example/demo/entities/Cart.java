@@ -1,4 +1,4 @@
-package com.assessment.demo.entities;
+package com.example.demo.entities;
 
 import jakarta.persistence.*;
 import lombok.Data;
@@ -53,3 +53,4 @@ public class Cart {
 
     public Cart() {
     }
+}

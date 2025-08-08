@@ -1,4 +1,4 @@
-package com.assessment.demo.entities;
+package com.example.demo.entities;
 
 import jakarta.persistence.*;
 import lombok.Data;
@@ -7,7 +7,8 @@ import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
-import java.util.Date;
+import java.math.BigDecimal;
+import java.util.*;
 
 @Data
 @Getter
@@ -22,13 +23,13 @@ public class Vacation {
     private Long id;
 
     @Column(name = "vacation_title")
-    private String vacation_Title;
+    private String vacation_title;
 
     @Column(name = "description")
     private String description;
 
-    @Column(name = "travel_fair_price")
-    private double travel_price;
+    @Column(name = "travel_fare_price")
+    private BigDecimal travel_price;
 
     @Column(name = "image_url")
     private String image_URL;
@@ -46,3 +47,4 @@ public class Vacation {
 
     public Vacation() {
     }
+}

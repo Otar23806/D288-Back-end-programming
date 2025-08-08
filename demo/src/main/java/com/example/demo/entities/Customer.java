@@ -1,6 +1,9 @@
-package com.assessment.demo.entities;
+package com.example.demo.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
@@ -8,6 +11,9 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.util.Date;
+import java.util.HashSet;
+import java.util.Objects;
+import java.util.Set;
 
 @Data
 @Getter
@@ -21,18 +27,23 @@ public class Customer {
     @Column(name = "customer_id")
     private Long id;
 
-    @Column(name = "first_name")
+    @NotBlank(message = "First name is mandatory")
+    @Column(name = "customer_first_name")
     private String firstName;
 
-    @Column(name = "last_name")
+    @NotBlank(message = "Last Name is mandatory")
+    @Column(name = "customer_last_name")
     private String lastName;
 
+    @NotBlank(message = "Address is mandatory")
     @Column(name = "address")
     private String address;
 
+    @NotBlank(message = "Postal Code is mandatory")
     @Column(name = "postal_code")
-    private String postalCode;
+    private String postal_code;
 
+    @NotBlank(message = "Phone number is mandatory")
     @Column(name = "phone")
     private String phone;
 
@@ -48,8 +59,9 @@ public class Customer {
     @JoinColumn(name = "division_id")
     private Division division;
 
-    @OneToMany(mappedBy = "customer", cascade={CascadeType.PERSIST, CascadeType.MERGE})
+    @OneToMany(mappedBy = "customer", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     private Set<Cart> carts;
 
     public Customer() {
     }
+}
