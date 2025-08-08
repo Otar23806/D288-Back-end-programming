@@ -53,4 +53,9 @@ public class Cart {
 
     public Cart() {
     }
+
+    public void add(CartItem cartItem) {
+        this.cartItem.add(cartItem);
+    }
+
 }
