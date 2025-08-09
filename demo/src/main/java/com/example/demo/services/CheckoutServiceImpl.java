@@ -6,45 +6,71 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.HashSet;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
 @Service
 public class CheckoutServiceImpl implements CheckoutService {
-
-    @Autowired
+    private CustomerRepository customerRepository;
     private CartRepository cartRepository;
-
-    @Autowired
+    private VacationRepository vacationRepository;
+    private ExcursionRepository excursionRepository;
     private CartItemRepository cartItemRepository;
 
-    public CheckoutServiceImpl(CartRepository cartRepository, CartItemRepository cartItemRepository) {
+    @Autowired
+    public CheckoutServiceImpl(CustomerRepository customerRepository, CartRepository cartRepository,
+                               VacationRepository vacationRepository, ExcursionRepository excursionRepository,
+                               CartItemRepository cartItemRepository) {
+        this.customerRepository = customerRepository;
         this.cartRepository = cartRepository;
+        this.vacationRepository = vacationRepository;
+        this.excursionRepository = excursionRepository;
         this.cartItemRepository = cartItemRepository;
     }
 
-    @Transactional
     @Override
+    @Transactional
     public PurchaseResponse placeOrder(Purchase purchase) {
 
+        // retrieve the order info from dto
+
         Cart cart = purchase.getCart();
-        Customer customer = purchase.getCustomer();
-        Set<CartItem> cartItems = purchase.getCartItems();
 
+        // generate tracking number
 
-        //cart.setId(cartId);
-        String orderTrackingNumber = UUID.randomUUID().toString();
+        String orderTrackingNumber = generateOrderTrackingNumber();
         cart.setOrderTrackingNumber(orderTrackingNumber);
-        cart.setStatus(StatusType.ordered);
-        cartItems.forEach(cartItem -> {
-            cart.add(cartItem);
-            cartItem.setCart(cart);
-            //cartItemRepository.save(cartItem);
-        });
-        //customerRepository.save(customer);
+
+        // populate order with orderItems
+
+        Set<CartItem> cartItems = purchase.getCartItems();
+        cartItems.forEach(item -> cart.add(item));
+
+        // populate customer with order
+
+        Customer customer = purchase.getCustomer();
+
+        cart.setOrderTrackingNumber(orderTrackingNumber);
+        purchase.getCart().setStatus(StatusType.ordered);
+
+        customer.add(cart);
+
+        // save to the database
+
         cartRepository.save(cart);
-        //cartItemRepository.saveAll(cartItems);
+        customerRepository.save(customer);
+
+        // return a response
 
         return new PurchaseResponse(orderTrackingNumber);
+    }
+
+    private String generateOrderTrackingNumber() {
+
+        // generate a random UUID number
+        return UUID.randomUUID().toString();
+
     }
 }

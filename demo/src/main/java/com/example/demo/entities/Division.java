@@ -9,7 +9,6 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 import java.util.Date;
 
-@Data
 @Getter
 @Setter
 @Entity
