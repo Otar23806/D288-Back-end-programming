@@ -59,9 +59,12 @@ public class Customer {
     private Set<Cart> carts;
 
     public void add(Cart cart) {
-        carts.add(cart);
-    }
-
-    public Customer() {
+        if (cart != null) {
+            if (carts == null) {
+                carts = new HashSet<>();
+            }
+            carts.add(cart);
+            cart.setCustomer(this);
+        }
     }
 }
