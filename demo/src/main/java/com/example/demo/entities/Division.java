@@ -8,6 +8,7 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.util.Date;
+import java.util.Objects;
 
 @Getter
 @Setter
@@ -37,5 +38,33 @@ public class Division {
     private Country country;
 
     public Division() {
+    }
+
+    public Division(Long id, String division_name) {
+        this.id = id;
+        this.division_name = division_name;
+    }
+
+    //updated, don't change or else the divisions won't populate
+    @Column(name = "country_id")
+    private long country_id;
+    public void setCountry(Country country) {
+        setCountry_id(country.getId());
+        this.country = country;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+
+        Division division = (Division) o;
+
+        return Objects.equals(id, division.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return id != null ? id.hashCode() : 0;
     }
 }
