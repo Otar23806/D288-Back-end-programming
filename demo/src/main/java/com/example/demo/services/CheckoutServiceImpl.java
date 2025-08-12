@@ -1,32 +1,33 @@
 package com.example.demo.services;
 
-import com.example.demo.dao.*;
-import com.example.demo.entities.*;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.example.demo.dao.CartItemRepository;
+import com.example.demo.dao.CartRepository;
+import com.example.demo.dao.CustomerRepository;
+import com.example.demo.entities.Cart;
+import com.example.demo.entities.CartItem;
+import com.example.demo.entities.Customer;
+import com.example.demo.entities.StatusType;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.HashSet;
-import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
 @Service
 public class CheckoutServiceImpl implements CheckoutService {
+
     private CustomerRepository customerRepository;
     private CartRepository cartRepository;
-    private VacationRepository vacationRepository;
-    private ExcursionRepository excursionRepository;
     private CartItemRepository cartItemRepository;
 
-    @Autowired
-    public CheckoutServiceImpl(CustomerRepository customerRepository, CartRepository cartRepository,
-                               VacationRepository vacationRepository, ExcursionRepository excursionRepository,
-                               CartItemRepository cartItemRepository) {
+
+    public CheckoutServiceImpl(
+            CustomerRepository customerRepository,
+            CartRepository cartRepository,
+            CartItemRepository cartItemRepository)
+    {
         this.customerRepository = customerRepository;
         this.cartRepository = cartRepository;
-        this.vacationRepository = vacationRepository;
-        this.excursionRepository = excursionRepository;
         this.cartItemRepository = cartItemRepository;
     }
 
@@ -46,21 +47,22 @@ public class CheckoutServiceImpl implements CheckoutService {
         // populate order with orderItems
 
         Set<CartItem> cartItems = purchase.getCartItems();
+        cartItems.forEach(item -> item.setCart(cart));
         cartItems.forEach(item -> cart.add(item));
 
-        // populate customer with order
+        // save cart to the database
+        cart.setStatus(StatusType.ordered);
+        cartRepository.save(cart);
 
-        Customer customer = purchase.getCustomer();
+        // populate customer with order
 
         cart.setOrderTrackingNumber(orderTrackingNumber);
         purchase.getCart().setStatus(StatusType.ordered);
 
+        //populate customer with cart
+
+        Customer customer = purchase.getCustomer();
         customer.add(cart);
-
-        // save to the database
-
-        cartRepository.save(cart);
-        customerRepository.save(customer);
 
         // return a response
 
